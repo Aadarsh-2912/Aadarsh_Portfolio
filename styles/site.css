@@ -86,8 +86,6 @@ main, .footer, .nav { position: relative; z-index: 1; }
 .nav__brand { display: flex; align-items: center; gap: 10px; font: 400 22px var(--serif); margin-right: auto; }
 .logo { display: block; overflow: visible; filter: drop-shadow(0 4px 14px rgba(255, 106, 61, 0.45)); transition: transform 0.5s var(--ease), filter 0.4s; }
 .logo__bar, .logo__dot { transition: transform 0.45s var(--ease); transform-box: fill-box; transform-origin: center; }
-.logo__dot { animation: ping-dot 2.4s ease-in-out infinite; }
-@keyframes ping-dot { 50% { transform: scale(1.5); opacity: 0.6; } }
 .nav__brand:hover .logo { transform: rotate(-6deg) scale(1.08); filter: drop-shadow(0 6px 20px rgba(143, 211, 195, 0.6)); }
 .nav__brand:hover .logo__bar { transform: translateY(-3px) scaleX(1.15); }
 .nav__links { display: flex; gap: 4px; }
@@ -103,7 +101,7 @@ main, .footer, .nav { position: relative; z-index: 1; }
 
 /* ---------- Hero ---------- */
 .pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line-strong); background: rgba(12, 26, 26, 0.8); font-size: 13.5px; color: var(--muted); margin-bottom: 28px; }
-.pill__dot, .ping { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); animation: ping 2s infinite; display: inline-block; }
+.pill__dot, .ping { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); display: inline-block; }
 @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(143, 211, 195, 0.6); } 70%, 100% { box-shadow: 0 0 0 9px rgba(143, 211, 195, 0); } }
 .word { display: inline-block; }
 .typed { color: var(--text); }
