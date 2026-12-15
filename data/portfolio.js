@@ -35,11 +35,11 @@ export const experience = [
     type: 'Full time \u00b7 Remote',
     current: true,
     summary:
-      'Founding engineer at Aeza, an AI-powered social commerce platform for fashion. I work across the stack, from data and infrastructure through the AI systems to the shopping experience.',
+      'Founding engineer at Aeza, an AI-powered social commerce platform for fashion. Working in a team of four, I contribute across the stack, from data and infrastructure through the AI systems to the shopping experience.',
     points: [
-      'Build the AI and backend systems behind conversational styling and recommendations, from model integration to API design.',
+      'Build, with the team, the AI and backend systems behind conversational styling and recommendations, from model integration to API design.',
       'Build and maintain backend services, catalog and product-data pipelines, and the databases that power the platform.',
-      'Ship user-facing features in React, working closely with design across the shopping experience.',
+      'Ship user-facing features in React, working closely with the design and product team across the shopping experience.',
       'Set up analytics and experiments to measure engagement, retention and conversion.',
       'Help shape architecture, deployment and monitoring across the platform.',
     ],
@@ -74,11 +74,11 @@ export const projects = [
     kind: 'Live at Aeza',
     cat: 'Aeza',
     featured: true,
-    role: 'Founding Full Stack Engineer',
+    role: 'Founding Full Stack Engineer \u00b7 Team project',
     description:
       'An AI-powered social commerce platform for fashion: natural-language search, virtual try-on, creator-led storefronts and curated deals.',
     overview:
-      'Aeza is an AI fashion discovery platform where you can find the piece you have in mind, see it on you, and buy it from creators and brands you trust. I work across the full stack as a founding engineer, from the data and AI systems behind search and recommendations to the shopping experience itself.',
+      'Aeza is an AI fashion discovery platform where you can find the piece you have in mind, see it on you, and buy it from creators and brands you trust. I work on it as part of a founding team of four, contributing across the stack, from the data and AI systems behind search and recommendations to the shopping experience itself.',
     highlights: [
       'Natural-language search, such as "linen shirts under ₹3,000", plus an "Ask Aeza for a look" assistant.',
       'Virtual try-on on product cards, so you can see a piece on you before buying.',
@@ -101,7 +101,7 @@ export const projects = [
     kind: 'Live at Aeza',
     cat: 'Aeza',
     featured: true,
-    role: 'Frontend',
+    role: 'Frontend \u00b7 Team project',
     description:
       'The coming-soon experience for Eclypse, an AI powered social commerce platform: a cinematic landing page with a glowing animated hero.',
     overview:
@@ -158,27 +158,83 @@ export const projects = [
     note: 'Anyone can sign up to try every portal; new accounts get access to each one.',
   },
   {
-    title: 'Funngro Revamp',
-    kind: 'Live website',
+    title: 'TransportPro',
+    kind: 'Web app',
     cat: 'Web',
-    role: 'Design and development',
+    role: 'Frontend developer',
     description:
-      'A modernised take on the teen freelancing platform: cleaner navigation, faster loads, better readability and clearer calls to action.',
+      'A React admin console for a transport and logistics management system: sign-in, company, staff and role screens on a REST API covering fleet, LRs, bills and vouchers.',
     overview:
-      'A redesign of the Funngro web experience with a more intuitive layout, a refreshed colour scheme and typography, and clearer calls to action. The structure makes it easier for teens and companies to find work, post jobs and connect, and it holds up across screen sizes.',
+      'TransportPro is a management system for transport companies that replaces paper trails for lorry receipts, bills, vouchers and fleet records. This is its web front end: a React single-page app with token-based login and signup, a polished dashboard with company, branch and financial-year switchers, and screens for companies, employees, roles and master data. It is wired to a REST API with consistent pagination, search, soft-delete and status conventions across more than a dozen modules.',
     highlights: [
-      'Hero built around the Shark Tank story with an embedded video.',
-      'Mega-menu navigation for talent, work and getting started.',
-      'Improved readability, content structure and calls to action.',
-      'Responsive layout with app-download links in the footer.',
+      'Sign-up and sign-in with validation, loading and error states, and a JWT kept client-side.',
+      'Light dashboard with a dark grouped sidebar, company, branch and year switchers, KPI cards, a recent-LR table and fleet status.',
+      'Interactive role permission matrix, sectioned company and employee forms, and a master-data hub.',
+      'Integrates with users, companies, accounts, locations, vehicles, drivers, cargo, LRs, bills and vouchers.',
+      'Postman collection and environment included for the whole API.',
     ],
-    stack: ['HTML', 'CSS', 'JavaScript'],
+    stack: ['React', 'Vite', 'React Router', 'Tailwind CSS', 'REST APIs', 'Postman'],
     images: [
-      img('funngro', '01', 'Landing hero with the Shark Tank video'),
-      img('funngro', '02', '"Why Funngro" mega-menu'),
-      img('funngro', '03', 'Footer with app downloads and links'),
+      img('transportpro', '01', 'Dashboard: KPIs, recent lorry receipts, fleet status and quick actions'),
+      img('transportpro', '02', 'Role permission matrix with per-module toggles'),
+      img('transportpro', '03', 'Create Company form with guidance panel'),
+      img('transportpro', '04', 'Master data hub for locations, vehicles, drivers and accounts'),
+      img('transportpro', '05', 'Sign in with a branded split-screen layout'),
+      img('transportpro', '06', 'Sign up'),
     ],
-    live: 'https://aadarsh-2912.github.io/Funngro_website/',
+    live: '',
+    source: 'https://github.com/Aadarsh-2912/Transport-Web',
+  },
+  {
+    title: 'EventApp',
+    kind: 'Backend',
+    cat: 'Web',
+    role: 'Backend developer',
+    description:
+      'A unified Node.js and Firebase backend for a wedding and event-services marketplace: customer, vendor-portal and admin APIs with bookings, Razorpay payments and push notifications.',
+    overview:
+      'EventApp is a multi-vendor marketplace where customers plan weddings and events and book services such as venues, catering, photography, decoration, makeup and car rental. I built the backend as a single Express server that serves four clients: a customer app, vendor onboarding, a vendor portal and an admin dashboard. They share one Firebase project, with Firestore for data, Auth for identity, Cloud Messaging for push and Socket.IO for real-time updates.',
+    highlights: [
+      'Four API surfaces on one server: vendor registration, customer, vendor portal and admin.',
+      'Phone-OTP sign-in on Firebase ID tokens, and signed tokens for the admin panel.',
+      'Booking flow with group bookings, Razorpay payment confirmation, tasting orders and PDF invoices.',
+      'Twelve service-category routers for vendors, plus offers, packages, bank details and pay tracking.',
+      'Admin tools to approve, reject or hold vendors, and dashboards for stats and booking trends.',
+    ],
+    stack: ['Node.js', 'Express', 'Firebase', 'Firestore', 'Razorpay', 'Socket.IO', 'FCM', 'Postman'],
+    images: [
+      img('eventapp', '01', 'Architecture: clients, the unified server and its services'),
+      img('eventapp', '02', 'API surface across the four modules'),
+      img('eventapp', '03', 'Booking and payment flow, and vendor moderation'),
+    ],
+    live: '',
+    source: 'https://github.com/Aadarsh-2912/EventApp-Admin',
+  },
+  {
+    title: 'SRB Marine',
+    kind: 'Web platform',
+    cat: 'Web',
+    role: 'Full stack developer',
+    description:
+      'A maritime training website with a timed online aptitude exam: student signup, a one-attempt 20-question test with anti-cheat controls, and server-side scoring.',
+    overview:
+      'SRB Marine is a maritime training and placement consultancy. I built its public website and an admissions exam portal in one project. The site presents the courses and placement services with a video hero and animated sections. Prospective students then register, receive an auto-generated student ID and sit a 20-question, 20-minute aptitude test, scored on the server and stored in PostgreSQL on NeonDB. A companion admin dashboard reads the same database.',
+    highlights: [
+      'Full student journey: signup, login, instructions, exam and a protected confirmation page.',
+      'One attempt per student, enforced by the API, with answers scored on the server.',
+      'Exam integrity controls: locked navigation, tab-switch warnings, a countdown timer and auto-submit.',
+      'Helmet, rate limiting and parameterised SQL, with the schema created and seeded on start-up.',
+      'Companion SRB Marine Dashboard for results, vacancies and contact messages.',
+    ],
+    stack: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Node.js', 'Express', 'PostgreSQL', 'NeonDB'],
+    images: [
+      img('srb-marine', '01', 'Home: video hero for the maritime courses'),
+      img('srb-marine', '02', 'Exam instructions with a sample question'),
+      img('srb-marine', '03', 'Live exam: timer, question navigator and locked navigation'),
+      img('srb-marine', '04', 'Student sign-up'),
+    ],
+    live: '',
+    source: 'https://github.com/Aadarsh-2912/SRB-Marine',
   },
   {
     title: 'KLEENEX',
@@ -207,6 +263,29 @@ export const projects = [
       img('kleenex', '08', 'Optimize storage (light mode)'),
     ],
     live: '',
+  },
+  {
+    title: 'Funngro Revamp',
+    kind: 'Live website',
+    cat: 'Web',
+    role: 'Design and development',
+    description:
+      'A modernised take on the teen freelancing platform: cleaner navigation, faster loads, better readability and clearer calls to action.',
+    overview:
+      'A redesign of the Funngro web experience with a more intuitive layout, a refreshed colour scheme and typography, and clearer calls to action. The structure makes it easier for teens and companies to find work, post jobs and connect, and it holds up across screen sizes.',
+    highlights: [
+      'Hero built around the Shark Tank story with an embedded video.',
+      'Mega-menu navigation for talent, work and getting started.',
+      'Improved readability, content structure and calls to action.',
+      'Responsive layout with app-download links in the footer.',
+    ],
+    stack: ['HTML', 'CSS', 'JavaScript'],
+    images: [
+      img('funngro', '01', 'Landing hero with the Shark Tank video'),
+      img('funngro', '02', '"Why Funngro" mega-menu'),
+      img('funngro', '03', 'Footer with app downloads and links'),
+    ],
+    live: 'https://aadarsh-2912.github.io/Funngro_website/',
   },
 ];
 
