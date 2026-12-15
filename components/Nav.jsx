@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { nav, profile } from '../data/portfolio';
 import Logo from './Logo';
+import { startScroll, stopScroll } from './scroll';
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -28,7 +29,8 @@ export default function Nav() {
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
+    if (open) stopScroll(); else startScroll();
+    return () => { document.body.style.overflow = ''; startScroll(); };
   }, [open]);
 
   const close = () => setOpen(false);

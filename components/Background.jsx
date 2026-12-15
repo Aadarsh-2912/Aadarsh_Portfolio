@@ -17,7 +17,7 @@ export default function Background() {
       c.width = w * dpr; c.height = h * dpr;
       c.style.width = `${w}px`; c.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.min(120, Math.floor((w * h) / 15000));
+      const n = Math.min(64, Math.floor((w * h) / 26000));
       parts = Array.from({ length: n }, () => ({
         x: Math.random() * w, y: Math.random() * h,
         vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4,
@@ -38,19 +38,19 @@ export default function Background() {
         }
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(190,185,255,0.65)';
+        ctx.fillStyle = 'rgba(255,225,200,0.65)';
         ctx.fill();
         for (let j = i + 1; j < parts.length; j++) {
           const q = parts[j], dx = p.x - q.x, dy = p.y - q.y, d2 = dx * dx + dy * dy;
           if (d2 < 14400) {
-            ctx.strokeStyle = `rgba(139,123,255,${(1 - d2 / 14400) * 0.28})`;
+            ctx.strokeStyle = `rgba(255,106,61,${(1 - d2 / 14400) * 0.28})`;
             ctx.lineWidth = 1;
             ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
           }
         }
         const mx = p.x - mouse.x, my = p.y - mouse.y, md = mx * mx + my * my;
         if (md < 32000) {
-          ctx.strokeStyle = `rgba(61,224,192,${(1 - md / 32000) * 0.55})`;
+          ctx.strokeStyle = `rgba(143,211,195,${(1 - md / 32000) * 0.55})`;
           ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
         }
       }

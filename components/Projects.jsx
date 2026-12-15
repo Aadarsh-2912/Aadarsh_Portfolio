@@ -1,10 +1,9 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import Reveal from './Reveal';
-import { Tilt } from './FX';
+import Chap from './Chap';
+import { pad, useScene } from './useScene';
+import { startScroll, stopScroll } from './scroll';
 import { asset, projects } from '../data/portfolio';
-
-const filters = ['All', 'Aeza', 'Web', 'App'];
 
 function ProjectModal({ project, onClose }) {
   const [i, setI] = useState(0);
@@ -25,6 +24,7 @@ function ProjectModal({ project, onClose }) {
   useEffect(() => {
     const prevFocus = document.activeElement;
     document.body.style.overflow = 'hidden';
+    stopScroll();
     closeRef.current?.focus();
     const key = (e) => {
       if (e.key === 'Escape') onClose();
@@ -34,6 +34,7 @@ function ProjectModal({ project, onClose }) {
     window.addEventListener('keydown', key);
     return () => {
       document.body.style.overflow = '';
+      startScroll();
       window.removeEventListener('keydown', key);
       prevFocus?.focus?.();
     };
@@ -43,7 +44,7 @@ function ProjectModal({ project, onClose }) {
 
   return createPortal(
     <div className="modal" role="dialog" aria-modal="true" aria-label={project.title} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="modal__panel">
+      <div className="modal__panel" data-lenis-prevent>
         <button ref={closeRef} className="modal__close" onClick={onClose} aria-label="Close project details">&times;</button>
 
         <div className="gallery">
@@ -109,68 +110,63 @@ function ProjectModal({ project, onClose }) {
   );
 }
 
+// Chapter 04: the page pins and the work slides past sideways.
 export default function Projects() {
-  const [filter, setFilter] = useState('All');
+  const ref = useRef(null);
+  const track = useRef(null);
   const [open, setOpen] = useState(null);
-  const shown = projects.filter((p) => filter === 'All' || p.cat === filter);
+  const [dist, setDist] = useState(0);
   const close = useCallback(() => setOpen(null), []);
 
+  useLayoutEffect(() => {
+    const measure = () => setDist(Math.max(0, track.current.offsetWidth - window.innerWidth));
+    measure();
+    window.addEventListener('resize', measure);
+    const t = setTimeout(measure, 600); // images settle layout
+    return () => { window.removeEventListener('resize', measure); clearTimeout(t); };
+  }, []);
+
+  useScene(ref, 0, [dist]);
+
   return (
-    <section id="projects" className="section">
-      <div className="wrap">
-        <Reveal className="head">
-          <p className="eyebrow">Projects</p>
-          <h2 className="h2">Live work and things I&apos;ve <span className="grad">built</span>.</h2>
-          <p className="lead head__sub">Production projects from Aeza, plus personal builds you can open right now. Click any card for screenshots and details.</p>
-        </Reveal>
-
-        <div className="filters" role="tablist" aria-label="Filter projects">
-          {filters.map((f) => (
-            <button key={f} role="tab" aria-selected={filter === f} className={filter === f ? 'is-on' : ''} onClick={() => setFilter(f)}>
-              {f}
-              <small>{projects.filter((p) => f === 'All' || p.cat === f).length}</small>
-            </button>
-          ))}
-        </div>
-
-        <div className="cards" key={filter}>
-          {shown.map((p, i) => (
-            <article key={p.title} className="pop" style={{ '--i': i }}>
-              <Tilt className="card" max={7}>
-                <button className="card__open" onClick={() => setOpen(p)} aria-label={`Open ${p.title} details`}>
-                  <span className="card__media">
-                    <img src={asset(p.images[0].src)} alt="" loading="lazy" />
-                    <span className={`tag ${p.live ? 'tag--live' : ''}`}>
-                      {p.live && <i className="ping" />}{p.kind}
-                    </span>
-                    <span className="card__count">{p.images.length} screenshots</span>
-                    <span className="card__view">View details</span>
-                  </span>
-                </button>
-                <div className="card__body">
-                  <h3>{p.title}</h3>
-                  <p>{p.description}</p>
-                  <ul className="chips">
-                    {p.stack.slice(0, 5).map((s) => <li key={s}>{s}</li>)}
-                  </ul>
-                  <div className="card__links">
-                    <button className="card__link card__link--btn" onClick={() => setOpen(p)}>Details <span aria-hidden="true">&rarr;</span></button>
-                    {p.live && (
-                      <a className="card__link" href={p.live} target="_blank" rel="noopener noreferrer">
-                        Live site <span aria-hidden="true">&#8599;</span>
-                      </a>
-                    )}
-                    {p.source && (
-                      <a className="card__link card__link--alt" href={p.source} target="_blank" rel="noopener noreferrer">
-                        GitHub <span aria-hidden="true">&#8599;</span>
-                      </a>
-                    )}
-                  </div>
+    <section
+      id="projects"
+      ref={ref}
+      className="scene scene--h"
+      data-ch="4"
+      style={{ '--dist': `${dist}px`, height: `calc(${dist}px + 100svh)` }}
+    >
+      <div className="scene__stick">
+        <Chap n="04" title="The work" />
+        <div className="track" ref={track}>
+          <div className="panel panel--intro">
+            <h2 className="h2">Live work and things I&apos;ve <span className="grad">built</span>.</h2>
+            <p className="lead">Production projects from Aeza, plus personal builds you can open right now. Keep scrolling, then click any project for screenshots and details.</p>
+            <p className="panel__hint" aria-hidden="true">Scroll <span>&rarr;</span></p>
+          </div>
+          {projects.map((p, i) => (
+            <article key={p.title} className="panel">
+              <span className="panel__n" aria-hidden="true">{pad(i + 1)}</span>
+              <button className="panel__media" onClick={() => setOpen(p)} aria-label={`Open ${p.title} details`}>
+                <img src={asset(p.images[0].src)} alt="" loading="lazy" />
+                <span className={`tag ${p.live ? 'tag--live' : ''}`}>{p.live && <i className="ping" />}{p.kind}</span>
+                <span className="card__count">{p.images.length} screenshots</span>
+                <span className="card__view">View details</span>
+              </button>
+              <div className="panel__body">
+                <h3>{p.title}</h3>
+                <p>{p.description}</p>
+                <ul className="chips">{p.stack.slice(0, 5).map((s) => <li key={s}>{s}</li>)}</ul>
+                <div className="card__links">
+                  <button className="card__link card__link--btn" onClick={() => setOpen(p)}>Details <span aria-hidden="true">&rarr;</span></button>
+                  {p.live && <a className="card__link" href={p.live} target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">&#8599;</span></a>}
+                  {p.source && <a className="card__link card__link--alt" href={p.source} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&#8599;</span></a>}
                 </div>
-              </Tilt>
+              </div>
             </article>
           ))}
         </div>
+        <div className="hbar" aria-hidden="true"><i /></div>
       </div>
       {open && <ProjectModal project={open} onClose={close} />}
     </section>

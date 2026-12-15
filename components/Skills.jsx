@@ -1,34 +1,36 @@
-import React from 'react';
-import Reveal from './Reveal';
-import { Tilt } from './FX';
+import React, { useRef } from 'react';
+import Chap from './Chap';
+import { pad, useScene } from './useScene';
 import { skills } from '../data/portfolio';
 
+// Chapter 05: the toolkit, one discipline at a time.
 export default function Skills() {
+  const ref = useRef(null);
+  const n = skills.length;
+  const step = useScene(ref, n);
   const all = skills.flatMap((s) => s.items);
   const row = (items) => [...items, ...items];
   return (
-    <section id="skills" className="section section--alt">
-      <div className="wrap">
-        <Reveal className="head">
-          <p className="eyebrow">Skills</p>
-          <h2 className="h2">The stack I <span className="grad">work in</span>.</h2>
-        </Reveal>
-        <div className="skills">
-          {skills.map((g, i) => (
-            <Reveal key={g.group} delay={i * 90}>
-              <Tilt className="skill" max={8}>
-                <h3>{g.group}</h3>
-                <ul className="chips chips--lg">
-                  {g.items.map((s) => <li key={s}>{s}</li>)}
-                </ul>
-              </Tilt>
-            </Reveal>
-          ))}
+    <section id="skills" ref={ref} className="scene" data-ch="5" style={{ '--vh': 1 + n * 0.8 }}>
+      <div className="scene__stick">
+        <Chap n="05" title="The toolkit" />
+        <div className="wrap tk">
+          <ol className="tk__names">
+            {skills.map((g, i) => (
+              <li key={g.group} className={step === i ? 'is-on' : ''}><sup>{pad(i + 1)}</sup>{g.group}</li>
+            ))}
+          </ol>
+          <div className="beats tk__chips">
+            {skills.map((g, i) => (
+              <ul key={g.group} className={`chips chips--lg beat ${step === i ? 'is-on' : step > i ? 'is-past' : ''}`}>
+                {g.items.map((s, k) => <li key={s} style={{ '--k': k }}>{s}</li>)}
+              </ul>
+            ))}
+          </div>
         </div>
-      </div>
-      <div className="marquee" aria-hidden="true">
-        <div className="marquee__track">{row(all).map((s, i) => <span key={i}>{s}</span>)}</div>
-        <div className="marquee__track marquee__track--rev">{row([...all].reverse()).map((s, i) => <span key={i}>{s}</span>)}</div>
+        <div className="marquee" aria-hidden="true">
+          <div className="marquee__track">{row(all).map((s, i) => <span key={i}>{s}</span>)}</div>
+        </div>
       </div>
     </section>
   );

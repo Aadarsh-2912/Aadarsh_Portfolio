@@ -54,11 +54,11 @@ export default function Contact() {
   const mailtoHref = `mailto:${profile.email}?subject=${encodeURIComponent(`Portfolio enquiry from ${f.name || 'a visitor'}`)}&body=${encodeURIComponent(f.message)}`;
 
   return (
-    <section id="contact" className="section">
+    <section id="contact" className="section finale" data-ch="6">
       <div className="wrap contact">
         <Reveal className="contact__intro">
-          <p className="eyebrow">Contact</p>
-          <h2 className="h2">Let&apos;s build something.</h2>
+          <p className="eyebrow">06 · Epilogue</p>
+          <h2 className="h2 h2--xl">Let&apos;s build <span className="grad">something</span>.</h2>
           <p className="lead">Have a project, a role or just a question? I usually reply within a day.</p>
           <ul className="contact__list">
             <li><span>Email</span><a href={`mailto:${profile.email}`}>{profile.email}</a></li>

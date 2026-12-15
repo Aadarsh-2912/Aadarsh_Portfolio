@@ -1,66 +1,49 @@
-import React, { useEffect, useRef } from 'react';
-import Reveal from './Reveal';
-import { Tilt } from './FX';
+import React, { useRef } from 'react';
+import Chap from './Chap';
+import { pad, useScene } from './useScene';
 import { experience } from '../data/portfolio';
 
+// Chapter 03: one role per scroll beat, with the timeline rail filling as you go.
 export default function Experience() {
   const ref = useRef(null);
-
-  // The glowing line fills as the timeline scrolls through the viewport.
-  useEffect(() => {
-    const el = ref.current;
-    const on = () => {
-      const r = el.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (window.innerHeight * 0.65 - r.top) / r.height));
-      el.style.setProperty('--p', p.toFixed(3));
-    };
-    on();
-    window.addEventListener('scroll', on, { passive: true });
-    window.addEventListener('resize', on);
-    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); };
-  }, []);
-
+  const n = experience.length;
+  const step = useScene(ref, n);
   return (
-    <section id="experience" className="section section--alt">
-      <div className="wrap">
-        <Reveal className="head">
-          <p className="eyebrow">Experience</p>
-          <h2 className="h2">Where I&apos;ve been <span className="grad">shipping</span>.</h2>
-        </Reveal>
+    <section id="experience" ref={ref} className="scene" data-ch="3" style={{ '--vh': 1 + n * 0.95 }}>
+      <div className="scene__stick">
+        <Chap n="03" title="The journey" />
+        <div className="wrap exp">
+          <div className="exp__side">
+            <h2 className="h2">Where I&apos;ve been <span className="grad">shipping</span>.</h2>
+            <div className="exp__index" aria-hidden="true">
+              <span className="exp__num">{pad(step + 1)}</span>
+              <span className="exp__of">/ {pad(n)}</span>
+            </div>
+            <div className="rail" aria-hidden="true"><i /></div>
+          </div>
 
-        <ol className="timeline" ref={ref}>
-          {experience.map((job, i) => (
-            <Reveal as="li" key={`${job.company}-${job.role}`} delay={i * 90} className="job-wrap">
-              <span className="job__dot" aria-hidden="true" />
-              <Tilt className={`job ${job.current ? 'job--current' : ''}`} max={3}>
-                <div className="job__top">
-                  <div>
-                    <h3 className="job__role">{job.role}</h3>
-                    <p className="job__company">
-                      {job.company}
-                      {job.current && <span className="tag tag--live"><i className="ping" />Current</span>}
-                    </p>
+          <ol className="beats exp__jobs">
+            {experience.map((job, i) => (
+              <li key={`${job.company}-${job.role}`} className={`beat ${step === i ? 'is-on' : step > i ? 'is-past' : ''}`}>
+                <div className={`job ${job.current ? 'job--current' : ''}`}>
+                  <div className="job__top">
+                    <div>
+                      <h3 className="job__role">{job.role}</h3>
+                      <p className="job__company">
+                        {job.company}
+                        {job.current && <span className="tag tag--live"><i className="ping" />Current</span>}
+                      </p>
+                    </div>
+                    <p className="job__meta"><span>{job.period}</span><span>{job.type}</span></p>
                   </div>
-                  <p className="job__meta">
-                    <span>{job.period}</span>
-                    <span>{job.type}</span>
-                  </p>
+                  <p className="job__summary">{job.summary}</p>
+                  {job.points.length > 0 && <ul className="job__points">{job.points.map((p) => <li key={p}>{p}</li>)}</ul>}
+                  {job.stack.length > 0 && <ul className="chips">{job.stack.map((s) => <li key={s}>{s}</li>)}</ul>}
                 </div>
-                <p className="job__summary">{job.summary}</p>
-                {job.points.length > 0 && (
-                  <ul className="job__points">
-                    {job.points.map((p) => <li key={p}>{p}</li>)}
-                  </ul>
-                )}
-                {job.stack.length > 0 && (
-                  <ul className="chips">
-                    {job.stack.map((s) => <li key={s}>{s}</li>)}
-                  </ul>
-                )}
-              </Tilt>
-            </Reveal>
-          ))}
-        </ol>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );
