@@ -11,6 +11,16 @@ function ProjectModal({ project, onClose }) {
   const closeRef = useRef(null);
   const n = project.images.length;
   const go = useCallback((d) => setI((v) => (v + d + n) % n), [n]);
+  const touch = useRef(null);
+  const onTouchStart = (e) => { touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; };
+  const onTouchEnd = (e) => {
+    const t = touch.current;
+    touch.current = null;
+    if (!t || n < 2) return;
+    const dx = e.changedTouches[0].clientX - t.x;
+    const dy = e.changedTouches[0].clientY - t.y;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
+  };
 
   useEffect(() => {
     const prevFocus = document.activeElement;
@@ -37,7 +47,7 @@ function ProjectModal({ project, onClose }) {
         <button ref={closeRef} className="modal__close" onClick={onClose} aria-label="Close project details">&times;</button>
 
         <div className="gallery">
-          <div className={`gallery__stage ${cur.mobile ? 'is-mobile' : ''}`}>
+          <div className={`gallery__stage ${cur.mobile ? 'is-mobile' : ''}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
             <img key={cur.src} src={asset(cur.src)} alt={`${project.title}: ${cur.caption}`} />
             {n > 1 && (
               <>

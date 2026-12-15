@@ -18,7 +18,7 @@ export const profile = {
     'Founding Full Stack Engineer at Aeza, helping build an AI-powered social commerce platform. I work across React, Node.js and AWS, from polished interfaces and APIs to the infrastructure behind them.',
   about: [
     "I'm a full stack developer who enjoys the whole path from idea to production: designing clean interfaces, building reliable APIs, and putting them on infrastructure that keeps running.",
-    'My toolbox covers HTML, CSS, JavaScript, React.js, Node.js, MongoDB, MySQL and AWS. I care about maintainable code, good performance, and shipping on time. Along the way I have built responsive sites, backend systems and automation tools.',
+    'My toolbox covers HTML, CSS, JavaScript, React.js, Node.js,PostgreSQL, MongoDB, MySQL and AWS. I care about maintainable code, good performance, and shipping on time. Along the way I have built responsive sites, backend systems and automation tools.',
   ],
   stats: [
     { value: 'Aeza', label: 'Current team' },

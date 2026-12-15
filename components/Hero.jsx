@@ -62,7 +62,7 @@ export default function Hero() {
           <span className="float f1">React</span>
           <span className="float f2">Node.js</span>
           <span className="float f3">AWS</span>
-          <span className="float f4">MongoDB</span>
+          <span className="float f4">PostgreSQL</span>
         </div>
       </div>
 
