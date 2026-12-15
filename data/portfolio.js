@@ -15,7 +15,7 @@ export const profile = {
   github: 'https://github.com/Aadarsh-2912',
   headline: 'I build fast, scalable web products from database to pixel.',
   intro:
-    'Founding Full Stack Engineer at Aeza, building an AI-powered social commerce platform end to end. I work across React, Node.js and AWS, from polished interfaces and APIs to the infrastructure behind them.',
+    'Founding Full Stack Engineer at Aeza, helping build an AI-powered social commerce platform. I work across React, Node.js and AWS, from polished interfaces and APIs to the infrastructure behind them.',
   about: [
     "I'm a full stack developer who enjoys the whole path from idea to production: designing clean interfaces, building reliable APIs, and putting them on infrastructure that keeps running.",
     'My toolbox covers HTML, CSS, JavaScript, React.js, Node.js, MongoDB, MySQL and AWS. I care about maintainable code, good performance, and shipping on time. Along the way I have built responsive sites, backend systems and automation tools.',
@@ -35,13 +35,13 @@ export const experience = [
     type: 'Full time \u00b7 Remote',
     current: true,
     summary:
-      'Founding engineer at Aeza, an AI-powered social commerce platform for fashion. I own the product end to end, from data and infrastructure through the AI systems to the shopping experience.',
+      'Founding engineer at Aeza, an AI-powered social commerce platform for fashion. I work across the stack, from data and infrastructure through the AI systems to the shopping experience.',
     points: [
-      'Own the AI and backend systems behind conversational styling and recommendations, from model integration to API design.',
+      'Build the AI and backend systems behind conversational styling and recommendations, from model integration to API design.',
       'Build and maintain backend services, catalog and product-data pipelines, and the databases that power the platform.',
       'Ship user-facing features in React, working closely with design across the shopping experience.',
       'Set up analytics and experiments to measure engagement, retention and conversion.',
-      'Co-own architecture, deployment and monitoring across the platform.',
+      'Help shape architecture, deployment and monitoring across the platform.',
     ],
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Python', 'FastAPI', 'PostgreSQL', 'Redis', 'AWS', 'AI / LLMs'],
   },
