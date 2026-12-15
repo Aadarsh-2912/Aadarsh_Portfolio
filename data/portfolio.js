@@ -109,13 +109,15 @@ export const projects = [
     highlights: [
       'Animated hero: a glowing orb that drips in from the top of the page.',
       'Scroll-driven reveal of the "Introducing Eclypse" wordmark and message.',
+      'Launch countdown and an email sign-up to collect early subscribers.',
       'Typography and gradients tuned for a dark, premium feel.',
       'Responsive from large desktops down to phones.',
     ],
     stack: ['Landing page', 'Motion', 'Frontend', 'Vercel'],
     images: [
       img('eclypse', '01', 'Desktop hero: "Introducing Eclypse"'),
-      img('eclypse', '02', 'Mobile layout', true),
+      img('eclypse', '02', 'Coming soon countdown with email sign-up'),
+      img('eclypse', '03', 'Early-subscriber offer and social links'),
     ],
     live: 'https://coming-soon-eclypse.vercel.app',
   },
