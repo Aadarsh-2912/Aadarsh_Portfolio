@@ -1,4 +1,5 @@
 import Lenis from 'lenis';
+import { isFlow } from './flow';
 
 // One scroll loop for the whole site: Lenis gives inertial smoothing, and every scene
 // subscribes here instead of attaching its own scroll listener.
@@ -19,7 +20,7 @@ const notify = () => {
 export function initScroll() {
   if (started) return;
   started = true;
-  if (reduced()) {
+  if (reduced() || isFlow()) { // phones keep their own native momentum scrolling
     window.addEventListener('scroll', notify, { passive: true });
     return;
   }

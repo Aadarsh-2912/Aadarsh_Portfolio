@@ -6,7 +6,7 @@ import { asset, profile } from '../data/portfolio';
 
 const highlights = [
   { t: 'Frontend', d: 'React, Next.js and pixel-careful, responsive UI.' },
-  { t: 'Backend', d: 'Node.js APIs backed by MongoDB and MySQL.' },
+  { t: 'Backend', d: 'Node.js APIs backed by PostgreSQL and MySQL.' },
   { t: 'Cloud', d: 'AWS deployments with automated CI/CD.' },
 ];
 

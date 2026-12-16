@@ -122,8 +122,10 @@ export default function Projects() {
     const measure = () => setDist(Math.max(0, track.current.offsetWidth - window.innerWidth));
     measure();
     window.addEventListener('resize', measure);
-    const t = setTimeout(measure, 600); // images settle layout
-    return () => { window.removeEventListener('resize', measure); clearTimeout(t); };
+    // The track changes width when the layout switches (rotation, resize) after the resize event.
+    const ro = new ResizeObserver(measure);
+    ro.observe(track.current);
+    return () => { window.removeEventListener('resize', measure); ro.disconnect(); };
   }, []);
 
   useScene(ref, 0, [dist]);
@@ -145,7 +147,7 @@ export default function Projects() {
             <p className="panel__hint" aria-hidden="true">Scroll <span>&rarr;</span></p>
           </div>
           {projects.map((p, i) => (
-            <article key={p.title} className="panel">
+            <article key={p.title} className="panel panel--card" style={{ '--i': i }}>
               <span className="panel__n" aria-hidden="true">{pad(i + 1)}</span>
               <button className="panel__media" onClick={() => setOpen(p)} aria-label={`Open ${p.title} details`}>
                 <img src={asset(p.images[0].src)} alt="" loading="lazy" />

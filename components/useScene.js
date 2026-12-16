@@ -1,14 +1,17 @@
 import { useEffect, useState } from 'react';
 import { subscribe } from './scroll';
+import { useFlow } from './flow';
 
 // Drives a tall "scene" section. Sets --p (0..1) on it as you scroll through,
 // and returns the active step when the scene is split into `steps` beats.
 // Geometry is measured once (and on resize) so the per-frame work never forces layout.
 export function useScene(ref, steps = 0, deps = []) {
   const [step, setStep] = useState(0);
+  const flow = useFlow();
   useEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
+    if (flow) { el.style.removeProperty('--p'); return undefined; }
     let top = 0;
     let total = 1;
     let lastP = -1;
@@ -26,7 +29,8 @@ export function useScene(ref, steps = 0, deps = []) {
     };
     const measure = () => {
       top = el.getBoundingClientRect().top + window.scrollY;
-      total = Math.max(1, el.offsetHeight - window.innerHeight);
+      // Use the pinned box's own height, not innerHeight, so browser toolbars can't skew progress.
+      total = Math.max(1, el.offsetHeight - el.firstElementChild.offsetHeight);
       lastP = -1;
       apply(window.scrollY);
     };
@@ -45,7 +49,7 @@ export function useScene(ref, steps = 0, deps = []) {
       window.removeEventListener('load', measure);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ref, steps, ...deps]);
+  }, [ref, steps, flow, ...deps]);
   return step;
 }
 

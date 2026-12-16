@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { isFlow } from './flow';
 
 // Fixed, full-page animated backdrop: aurora blobs + a particle network that reacts to the pointer.
 export default function Background() {
@@ -9,9 +10,12 @@ export default function Background() {
     const ctx = c.getContext('2d');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const mouse = { x: -9999, y: -9999 };
+    const still = reduce || isFlow(); // phones draw one static frame to keep scrolling smooth
     let w = 0, h = 0, parts = [], raf = 0;
 
     const resize = () => {
+      // Mobile toolbars fire resize while scrolling; only rebuild when the width changes.
+      if (window.innerWidth === w) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = window.innerWidth; h = window.innerHeight;
       c.width = w * dpr; c.height = h * dpr;
@@ -29,7 +33,7 @@ export default function Background() {
       ctx.clearRect(0, 0, w, h);
       for (let i = 0; i < parts.length; i++) {
         const p = parts[i];
-        if (!reduce) {
+        if (!still) {
           p.x += p.vx; p.y += p.vy;
           if (p.x < -10) p.x = w + 10; else if (p.x > w + 10) p.x = -10;
           if (p.y < -10) p.y = h + 10; else if (p.y > h + 10) p.y = -10;
@@ -54,18 +58,19 @@ export default function Background() {
           ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
         }
       }
-      if (!reduce) raf = requestAnimationFrame(draw);
+      if (!still) raf = requestAnimationFrame(draw);
     };
 
     const move = (e) => { mouse.x = e.clientX; mouse.y = e.clientY; };
     const leave = () => { mouse.x = mouse.y = -9999; };
     resize(); draw();
-    window.addEventListener('resize', resize);
-    window.addEventListener('pointermove', move, { passive: true });
+    const onResize = () => { resize(); if (still) draw(); };
+    window.addEventListener('resize', onResize);
+    if (!still) window.addEventListener('pointermove', move, { passive: true });
     document.addEventListener('pointerleave', leave);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', onResize);
       window.removeEventListener('pointermove', move);
       document.removeEventListener('pointerleave', leave);
     };

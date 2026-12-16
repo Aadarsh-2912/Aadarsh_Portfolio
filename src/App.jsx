@@ -12,9 +12,11 @@ import Contact from '../components/Contact';
 import Footer from '../components/Footer';
 import ChapterRail from '../components/ChapterRail';
 import { initScroll } from '../components/scroll';
+import { useFlowPage } from '../components/flow';
 import { profile } from '../data/portfolio';
 
 export default function App() {
+  useFlowPage();
   useEffect(() => { initScroll(); }, []);
 
   useEffect(() => {

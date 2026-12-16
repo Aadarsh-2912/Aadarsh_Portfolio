@@ -17,12 +17,12 @@ export default function Skills() {
         <div className="wrap tk">
           <ol className="tk__names">
             {skills.map((g, i) => (
-              <li key={g.group} className={step === i ? 'is-on' : ''}><sup>{pad(i + 1)}</sup>{g.group}</li>
+              <li key={g.group} className={step === i ? 'is-on' : ''} style={{ '--i': i }}><sup>{pad(i + 1)}</sup>{g.group}</li>
             ))}
           </ol>
           <div className="beats tk__chips">
             {skills.map((g, i) => (
-              <ul key={g.group} className={`chips chips--lg beat ${step === i ? 'is-on' : step > i ? 'is-past' : ''}`}>
+              <ul key={g.group} style={{ '--i': i }} className={`chips chips--lg beat ${step === i ? 'is-on' : step > i ? 'is-past' : ''}`}>
                 {g.items.map((s, k) => <li key={s} style={{ '--k': k }}>{s}</li>)}
               </ul>
             ))}
