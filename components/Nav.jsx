@@ -16,7 +16,8 @@ export default function Nav() {
   }, []);
 
   useEffect(() => {
-    const els = nav.map((n) => document.getElementById(n.id)).filter(Boolean);
+    // 'top' and 'story' have no link, but watching them clears the highlight up there.
+    const els = ['top', 'story', ...nav.map((n) => n.id)].map((id) => document.getElementById(id)).filter(Boolean);
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => e.isIntersecting && setActive(e.target.id));

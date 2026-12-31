@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { profile, projects, skills } from '../data/portfolio';
 import { Counter, Magnetic, Typewriter } from './FX';
 import { useScene } from './useScene';
+import Globe from './Globe';
 
 const words = ['fast web apps.', 'scalable APIs.', 'cloud infrastructure.', 'things that ship.'];
 const techCount = skills.reduce((n, g) => n + g.items.length, 0);
@@ -25,12 +26,14 @@ export default function Hero() {
               </span>
               <span className="hero__line hero__name">
                 {profile.name.split(' ').map((w, i) => (
-                  <span key={w} className="word rise grad" style={{ '--d': `${290 + i * 110}ms` }}>{w}&nbsp;</span>
+                  <span key={w} className="word rise solid" data-text={w} style={{ '--d': `${290 + i * 110}ms` }}><span className="grad">{w}&nbsp;</span></span>
                 ))}
               </span>
             </h1>
             <p className="hero__type rise" style={{ '--d': '560ms' }}>I build <Typewriter words={words} /></p>
           </div>
+
+          <Globe />
 
           <div className="hero__reveal">
             <div>

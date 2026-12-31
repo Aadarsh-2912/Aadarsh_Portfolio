@@ -1,8 +1,10 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Chap from './Chap';
+import { Tilt } from './FX';
 import { pad, useScene } from './useScene';
-import { startScroll, stopScroll } from './scroll';
+import { startScroll, stopScroll, subscribe } from './scroll';
+import { useFlow } from './flow';
 import { asset, projects } from '../data/portfolio';
 
 function ProjectModal({ project, onClose }) {
@@ -130,6 +132,39 @@ export default function Projects() {
 
   useScene(ref, 0, [dist]);
 
+  // Coverflow: tell each card how far it is from the middle of the screen.
+  const flow = useFlow();
+  useEffect(() => {
+    const section = ref.current;
+    const cards = [...track.current.querySelectorAll('.panel--card')];
+    if (flow) return undefined;
+    let top = 0;
+    let centres = [];
+    const apply = (y) => {
+      const x = Math.min(dist, Math.max(0, y - top));
+      const half = window.innerWidth / 2;
+      cards.forEach((card, i) => {
+        const d = Math.min(1, Math.max(-1, (centres[i] - x - half) / window.innerWidth));
+        card.style.setProperty('--d', d.toFixed(3));
+        card.style.setProperty('--a', Math.abs(d).toFixed(3));
+      });
+    };
+    const measure = () => {
+      top = section.getBoundingClientRect().top + window.scrollY;
+      centres = cards.map((c) => c.offsetLeft + c.offsetWidth / 2);
+      apply(window.scrollY);
+    };
+    measure();
+    const unsub = subscribe(apply);
+    const ro = new ResizeObserver(measure);
+    ro.observe(document.body);
+    return () => {
+      unsub();
+      ro.disconnect();
+      cards.forEach((c) => { c.style.removeProperty('--d'); c.style.removeProperty('--a'); });
+    };
+  }, [dist, flow]);
+
   return (
     <section
       id="projects"
@@ -149,12 +184,12 @@ export default function Projects() {
           {projects.map((p, i) => (
             <article key={p.title} className="panel panel--card" style={{ '--i': i }}>
               <span className="panel__n" aria-hidden="true">{pad(i + 1)}</span>
-              <button className="panel__media" onClick={() => setOpen(p)} aria-label={`Open ${p.title} details`}>
+              <Tilt as="button" max={14} className="panel__media" onClick={() => setOpen(p)} aria-label={`Open ${p.title} details`}>
                 <img src={asset(p.images[0].src)} alt="" loading="lazy" />
                 <span className={`tag ${p.live ? 'tag--live' : ''}`}>{p.live && <i className="ping" />}{p.kind}</span>
                 <span className="card__count">{p.images.length} screenshots</span>
                 <span className="card__view">View details</span>
-              </button>
+              </Tilt>
               <div className="panel__body">
                 <h3>{p.title}</h3>
                 <p>{p.description}</p>

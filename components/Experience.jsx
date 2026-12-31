@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import Chap from './Chap';
 import { pad, useScene } from './useScene';
+import { Tilt } from './FX';
 import { experience } from '../data/portfolio';
 
 // Chapter 03: one role per scroll beat, with the timeline rail filling as you go.
@@ -25,7 +26,7 @@ export default function Experience() {
           <ol className="beats exp__jobs">
             {experience.map((job, i) => (
               <li key={`${job.company}-${job.role}`} className={`beat ${step === i ? 'is-on' : step > i ? 'is-past' : ''}`}>
-                <div className={`job ${job.current ? 'job--current' : ''}`}>
+                <Tilt max={6} className={`job ${job.current ? 'job--current' : ''}`}>
                   <div className="job__top">
                     <div>
                       <h3 className="job__role">{job.role}</h3>
@@ -39,7 +40,7 @@ export default function Experience() {
                   <p className="job__summary">{job.summary}</p>
                   {job.points.length > 0 && <ul className="job__points">{job.points.map((p) => <li key={p}>{p}</li>)}</ul>}
                   {job.stack.length > 0 && <ul className="chips">{job.stack.map((s) => <li key={s}>{s}</li>)}</ul>}
-                </div>
+                </Tilt>
               </li>
             ))}
           </ol>

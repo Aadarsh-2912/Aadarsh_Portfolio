@@ -1,0 +1,275 @@
+/* =====================================================================
+   3D story layer. Loaded after site.css.
+   --p is the scene progress (0..1); --px/--py are the pointer (-1..1).
+   ===================================================================== */
+
+/* ---------- Surfaces: glass panels with a lit top edge ---------- */
+.job, .hl__item, .form {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 50px 90px -50px #000;
+}
+.hl__item { transition: translate 0.4s var(--ease), border-color 0.3s; }
+.hl__item:hover { translate: 0 -6px; border-color: rgba(255, 106, 61, 0.5); }
+.btn:not(.btn--ghost) { box-shadow: 0 5px 0 rgba(255, 106, 61, 0.55), 0 18px 30px -14px #000; }
+.btn:not(.btn--ghost):active { box-shadow: 0 1px 0 rgba(255, 106, 61, 0.55); translate: 0 4px; }
+
+.js .reveal:not(.in) { transform: perspective(1100px) translateY(70px) rotateX(-22deg); }
+.reveal { transform-origin: 50% 100%; }
+
+/* ---------- Desktop: scroll-scrubbed depth ---------- */
+html:not(.flow) .wrap.hero,
+html:not(.flow) .wrap.about,
+html:not(.flow) .wrap.exp,
+html:not(.flow) .wrap.tk,
+html:not(.flow) .scene__stick > .wrap { perspective: 1200px; }
+
+/* Prologue: the name falls back into space; the intro arrives from the front */
+html:not(.flow) .hero__head {
+  transform-origin: 0 50%;
+  transform: perspective(1200px)
+    translate3d(0, calc(var(--p) * -11svh), calc(var(--p) * -440px))
+    rotateX(calc(var(--p) * 24deg));
+}
+html:not(.flow) .hero__title {
+  transform: perspective(900px) rotateY(calc(var(--px, 0) * 7deg)) rotateX(calc(var(--py, 0) * -6deg));
+}
+html:not(.flow) .hero__reveal {
+  transform: perspective(1200px) translate3d(0, calc((1 - var(--r)) * 90px), calc((1 - var(--r)) * 260px)) rotateX(calc((1 - var(--r)) * -35deg));
+}
+
+/* Chapter 01: each word swings up out of the depth */
+html:not(.flow) .story__text { perspective: 800px; }
+html:not(.flow) .story__w {
+  display: inline-block;
+  margin-right: 0.24em;
+  transform: translate3d(0, calc((1 - var(--o)) * 0.5em), calc((1 - var(--o)) * -260px)) rotateX(calc((1 - var(--o)) * 80deg));
+}
+
+/* Chapter 02: the portrait turns to face you, text cards flip through */
+html:not(.flow) .about__photo {
+  transform-style: preserve-3d;
+  transform: perspective(1100px)
+    rotateY(calc((1 - var(--p)) * 52deg - 8deg + var(--px, 0) * 6deg))
+    rotateX(calc(var(--py, 0) * -5deg))
+    scale(calc(0.86 + var(--p) * 0.14));
+}
+html:not(.flow) .about__badge { transform: translateZ(70px); }
+html:not(.flow) .about .beats { perspective: 1000px; }
+html:not(.flow) .about .beat { transform-origin: 50% 0; transform: translateZ(-220px) rotateX(-55deg); }
+html:not(.flow) .about .beat.is-past { transform: translateZ(-220px) rotateX(55deg); }
+html:not(.flow) .about .beat.is-on { transform: none; }
+
+/* Chapter 03: roles sit in a deck; the front card flies past the camera */
+html:not(.flow) .exp__jobs { perspective: 1300px; perspective-origin: 50% 20%; }
+html:not(.flow) .exp__jobs .beat {
+  visibility: visible;
+  opacity: 0.28;
+  transform: translate3d(0, -56px, -320px);
+  transition: opacity 0.6s var(--ease), transform 0.8s var(--ease);
+}
+html:not(.flow) .exp__jobs .beat.is-on ~ .beat ~ .beat { opacity: 0.12; transform: translate3d(0, -100px, -620px); }
+html:not(.flow) .exp__jobs .beat.is-on { opacity: 1; transform: none; }
+html:not(.flow) .exp__jobs .beat.is-past { opacity: 0; transform: translate3d(-12%, 60px, 420px) rotateY(-38deg); visibility: hidden; transition: opacity 0.45s var(--ease), transform 0.8s var(--ease), visibility 0s 0.45s; }
+html:not(.flow) .exp__num { display: inline-block; transform: perspective(700px) rotateY(calc(var(--p) * 30deg - 15deg)); }
+
+/* Chapter 04: coverflow. --d is the card's offset from centre, --a its distance */
+html:not(.flow) .panel--card {
+  --d: 0;
+  --a: 0;
+  transform-style: preserve-3d;
+  transform: perspective(1500px)
+    translateZ(calc(var(--a) * -300px))
+    rotateY(calc(var(--d) * -36deg));
+  opacity: calc(1 - var(--a) * 0.4);
+}
+html:not(.flow) .panel__n { transform: translateZ(-120px) translateX(calc(var(--d) * 90px)); }
+html:not(.flow) .panel__media { transform: translateZ(40px); }
+
+/* Chapter 05: the disciplines roll on a drum */
+html:not(.flow) .tk__names {
+  --t: clamp(0, calc(var(--p) * var(--n) - 0.5), calc(var(--n) - 1));
+  display: block;
+  position: relative;
+  height: min(58svh, 520px);
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+html:not(.flow) .tk__names li {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  align-items: center;
+  font-size: clamp(30px, min(4.6vw, 8svh), 72px);
+  white-space: nowrap;
+  backface-visibility: hidden;
+  transform: translateY(-50%) translateZ(-300px) rotateX(calc((var(--t) - var(--i)) * 30deg)) translateZ(300px);
+  transition: color 0.4s var(--ease);
+}
+html:not(.flow) .tk__chips { perspective: 900px; }
+html:not(.flow) .tk__chips .beat { transform: none; transform-style: preserve-3d; }
+html:not(.flow) .tk__chips li { transform: translate3d(0, 30px, -420px) rotateY(60deg); }
+html:not(.flow) .tk__chips .is-on li { transform: none; }
+
+/* ---------- Phones and touch: the same depth, played once on entry ---------- */
+html.flow [data-r]:not([data-seen]):not(.story__text) { transform: perspective(900px) rotateX(-24deg); }
+html.flow [data-r] { transform-origin: 50% 100%; transition: opacity 0.6s var(--ease), translate 0.6s var(--ease), transform 0.8s var(--ease); }
+html.flow .story__w { display: inline-block; margin-right: 0.22em; transition: opacity 0.5s ease calc(var(--i) * 45ms), transform 0.7s var(--ease) calc(var(--i) * 45ms); }
+html.flow .story__text[data-r]:not([data-seen]) .story__w { transform: perspective(600px) translateY(0.4em) rotateX(75deg); }
+
+/* ---------- Reduced motion: flat and still ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html:not(.flow) .hero__head, html:not(.flow) .hero__title, html:not(.flow) .hero__reveal,
+  html:not(.flow) .story__w, html:not(.flow) .about__photo, html:not(.flow) .about .beat,
+  html:not(.flow) .exp__jobs .beat, html:not(.flow) .exp__jobs .beat.is-on ~ .beat ~ .beat,
+  html:not(.flow) .panel--card, html:not(.flow) .panel__n, html:not(.flow) .panel__media,
+  html:not(.flow) .tk__chips li, html.flow [data-r], html.flow .story__w,
+  .js .reveal:not(.in) { transform: none !important; opacity: 1 !important; visibility: visible !important; }
+  html:not(.flow) .tk__names { height: auto; }
+  html:not(.flow) .tk__names li { position: static; transform: none; }
+}
+
+/* Deck order: the card in front must paint over the ones queued behind it. */
+html:not(.flow) .exp__jobs .beat { z-index: 1; }
+html:not(.flow) .exp__jobs .beat.is-on { z-index: 2; }
+html:not(.flow) .exp__jobs .beat.is-past { z-index: 3; }
+html:not(.flow) .job { background-color: #0e1e1e; }
+html:not(.flow) .job--current { background: linear-gradient(#112424, #112424) padding-box, conic-gradient(from var(--ang), var(--accent), var(--accent-2), var(--accent-3), var(--accent)) border-box; }
+
+/* Tilted blocks project wider than their boxes; never let that widen a phone's page.
+   "clip" (unlike "hidden") leaves the sticky scenes working. */
+main { overflow-x: clip; }
+
+/* ---------- Extruded name ---------- */
+.hero__name .solid { position: relative; }
+.hero__name .solid > .grad { position: relative; }
+.hero__name .solid::before {
+  --sx: calc(1px - var(--px, 0) * 1.1px);
+  --sy: calc(1px - var(--py, 0) * 0.8px);
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-style: italic;
+  color: #6e2714;
+  text-shadow:
+    calc(var(--sx) * 1) calc(var(--sy) * 1) 0 #6a2512, calc(var(--sx) * 2) calc(var(--sy) * 2) 0 #632210,
+    calc(var(--sx) * 3) calc(var(--sy) * 3) 0 #5b1f0f, calc(var(--sx) * 4) calc(var(--sy) * 4) 0 #531c0e,
+    calc(var(--sx) * 5) calc(var(--sy) * 5) 0 #4b190d, calc(var(--sx) * 6) calc(var(--sy) * 6) 0 #43170c,
+    calc(var(--sx) * 7) calc(var(--sy) * 7) 0 #3b140b, calc(var(--sx) * 9) calc(var(--sy) * 9) 24px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- Tech globe ---------- */
+.globe { display: none; }
+@media (min-width: 1150px) and (min-height: 640px) {
+  /* The name stacks on two lines, which opens up the right half for the globe. */
+  html:not(.flow) .hero__title { font-size: min(11.5vw, 21svh, 200px); }
+  html:not(.flow) .hero__name .word { display: block; width: fit-content; }
+  html:not(.flow) .globe {
+    display: block;
+    position: absolute;
+    right: -3vw;
+    top: 50%;
+    width: min(46vw, 80svh, 660px);
+    aspect-ratio: 1;
+    translate: 0 -52%;
+    opacity: calc(1 - var(--p) * 3.2);
+    transform: translate3d(calc(var(--p) * 34vw), 0, 0) scale(calc(1 + var(--p) * 1.1));
+    animation: fade 1.4s ease-out;
+  }
+}
+.globe__stage { position: absolute; inset: 0; cursor: grab; }
+.globe__stage:active { cursor: grabbing; }
+.globe__stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
+.globe__stage span { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 8px; padding: 6px 13px 6px 11px; border-radius: 999px; font: 500 12.5px var(--mono); white-space: nowrap; user-select: none; color: var(--text); background: rgba(9, 22, 22, 0.92); border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); box-shadow: 0 0 22px -6px var(--c), 0 10px 22px -12px #000; }
+.globe__stage span i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+@keyframes orbit { from { transform: rotateX(74deg) rotateY(-14deg) rotateZ(0deg); border-top-color: transparent; } to { transform: rotateX(74deg) rotateY(-14deg) rotateZ(360deg); border-top-color: transparent; } }
+
+/* ---------- Portrait: rings orbiting through the photo ---------- */
+html:not(.flow) .about__photo::before,
+html:not(.flow) .about__photo::after {
+  content: '';
+  position: absolute;
+  left: -14%;
+  right: -14%;
+  top: 30%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 106, 61, 0.65);
+  border-top-color: transparent;
+  pointer-events: none;
+  animation: orbit 9s linear infinite;
+}
+html:not(.flow) .about__photo::after { top: 12%; left: -6%; right: -6%; border-width: 1px; border-color: rgba(143, 211, 195, 0.6); border-top-color: transparent; animation-duration: 13s; animation-direction: reverse; }
+
+/* ---------- Project screenshots and role cards: thickness and hover tilt ---------- */
+html:not(.flow) .panel__media {
+  transform: translateZ(40px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  box-shadow: 8px 8px 0 -1px #2a1a14, 16px 16px 0 -2px rgba(255, 106, 61, 0.2), 0 60px 80px -30px #000;
+}
+html:not(.flow) .panel__body { transform: translateZ(70px); }
+html:not(.flow) .exp__jobs .job { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); box-shadow: 10px 12px 0 -2px rgba(255, 106, 61, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 50px 90px -40px #000; }
+
+/* ---------- Contact: the form leans toward the pointer ---------- */
+html:not(.flow) .finale .form.in { transform: perspective(1200px) rotateY(calc(var(--px, 0) * 9deg - 5deg)) rotateX(calc(var(--py, 0) * -6deg)); box-shadow: 16px 18px 0 -4px rgba(255, 106, 61, 0.14), 0 60px 90px -40px #000; }
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.flow) .about__photo::before, html:not(.flow) .about__photo::after { animation: none; transform: rotateX(74deg) rotateY(-14deg); }
+  html:not(.flow) .panel__media, html:not(.flow) .panel__body, html:not(.flow) .exp__jobs .job, html:not(.flow) .finale .form.in { transform: none; }
+}
+
+/* =====================================================================
+   Chapter 01: the sentence beside a product that assembles in 3D.
+   --at is when a piece arrives; --k runs 0..1 as scroll passes it.
+   ===================================================================== */
+.story { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(28px, 4vw, 72px); align-items: center; }
+.story .story__text { font-size: clamp(34px, min(4.8vw, 8.6svh), 76px); line-height: 1.08; }
+
+.story__stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 520px; margin-top: 40px; }
+.story__stages li { --k: clamp(0, calc((var(--p) - var(--at)) * 9), 1); display: grid; gap: 10px; font: 500 11.5px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: color-mix(in srgb, var(--text) calc(35% + var(--k) * 65%), transparent); }
+.story__stages i { height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-3)) no-repeat, var(--line-strong); background-size: calc(var(--k) * 100%) 100%; }
+
+.stack { --w: min(100%, 440px, 62svh); perspective: 1300px; display: grid; place-items: center; }
+.stack__rig { position: relative; width: var(--w); aspect-ratio: 1; transform-style: preserve-3d; transform: rotateY(calc(-30deg + var(--p) * 18deg + var(--px, 0) * 8deg)) rotateX(calc(9deg - var(--py, 0) * 6deg)); }
+
+.layer, .stack__spark, .stack__live { --k: clamp(0, calc((var(--p) - var(--at)) * 7), 1); position: absolute; }
+.layer { left: 0; width: 84%; height: 50%; padding: 14px 18px; border-radius: 20px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); background: linear-gradient(150deg, color-mix(in srgb, var(--c) 16%, #0e1f1f), #0a1717 70%); box-shadow: -10px 12px 0 -2px color-mix(in srgb, var(--c) 28%, #07100e), 0 40px 60px -30px #000, 0 0 50px -24px var(--c); opacity: var(--k); }
+.layer--ui { --c: #ff6a3d; top: 46%; transform: translate3d(calc((1 - var(--k)) * -45%), calc((1 - var(--k)) * 20%), calc(90px + (1 - var(--k)) * 260px)); }
+.layer--api { --c: #8fd3c3; top: 26%; left: 8%; transform: translate3d(calc((1 - var(--k)) * 55%), 0, calc((1 - var(--k)) * -300px)); }
+.layer--cloud { --c: #ffb27a; top: 6%; left: 16%; transform: translate3d(0, calc((1 - var(--k)) * -60%), calc(-90px - (1 - var(--k)) * 260px)); }
+.layer__bar { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+.layer__bar b { font: 400 24px/1.1 var(--serif); color: var(--c); }
+.layer__bar span { font: 500 11px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.layer__mock { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 10px 1fr 10px; gap: 9px; height: calc(100% - 46px); }
+.layer__mock i { border-radius: 8px; background: rgba(243, 235, 221, 0.1); }
+.layer__mock i:first-child { grid-column: 1 / -1; width: 55%; background: var(--text); opacity: 0.75; }
+.layer__mock i:nth-child(n + 2):nth-child(-n + 4) { background: linear-gradient(160deg, rgba(255, 106, 61, 0.75), rgba(255, 178, 122, 0.18)); }
+.layer__mock i:last-child { width: 34%; border-radius: 99px; background: var(--accent); }
+.layer__code { margin: 0; font: 11.5px/1.8 var(--mono); color: #cfe9e2; white-space: pre; overflow: hidden; }
+.layer__nodes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+.layer__nodes i { height: 26px; border-radius: 7px; border: 1px solid rgba(255, 178, 122, 0.45); background: rgba(255, 178, 122, 0.14); }
+
+.stack__spark { --k: clamp(0, calc((var(--p) - var(--at)) * 9), 1); left: 50%; top: 52%; translate: -50% -50%; width: 46%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; font: italic 400 26px var(--serif); background: radial-gradient(circle, rgba(255, 106, 61, 0.5), rgba(255, 106, 61, 0.08) 55%, transparent 70%); border: 1px dashed rgba(255, 178, 122, 0.55); opacity: calc(1 - var(--k)); transform: translateZ(calc(40px + var(--k) * 300px)) scale(calc(1 + var(--k) * 0.6)); }
+
+.stack__live { right: -2%; bottom: -5%; display: flex; align-items: center; gap: 10px; padding: 12px 20px 12px 12px; border-radius: 999px; font: 600 14px var(--font); white-space: nowrap; color: #07100e; background: var(--accent-2); box-shadow: 0 6px 0 #4f8d80, 0 24px 40px -14px #000; opacity: var(--k); transform: translateZ(calc(170px + (1 - var(--k)) * 240px)) scale(calc(1.5 - var(--k) * 0.5)); }
+.stack__live b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #07100e; color: var(--accent-2); }
+
+@media (max-width: 900px) {
+  .story { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .layer__code { font-size: 10px; }
+}
+
+/* Phones: assemble once when the stack scrolls into view */
+html.flow .stack { --w: min(100%, 420px); padding: 0 0 26px; }
+html.flow .layer, html.flow .stack__live, html.flow .story__stages li { --k: 1; }
+html.flow .stack__spark { display: none; }
+html.flow .layer, html.flow .stack__live { transition: opacity 0.6s var(--ease), transform 0.9s var(--ease); transition-delay: calc(var(--at) * 1.2s); }
+html.flow .stack:not([data-seen]) .layer, html.flow .stack:not([data-seen]) .stack__live { --k: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .layer, .stack__live, .story__stages li { --k: 1 !important; transition: none; }
+  .stack__spark { display: none; }
+}
+/* Narrow screens: a gentler angle so neither side of the stack gets cut off. */
+html.flow .stack { --w: min(88%, 400px); }
+html.flow .stack__rig { transform: rotateY(-11deg) rotateX(6deg); }
+html.flow .stack__live { right: 2%; }

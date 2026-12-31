@@ -15,7 +15,7 @@ export default function Skills() {
       <div className="scene__stick">
         <Chap n="05" title="The toolkit" />
         <div className="wrap tk">
-          <ol className="tk__names">
+          <ol className="tk__names" style={{ '--n': n }}>
             {skills.map((g, i) => (
               <li key={g.group} className={step === i ? 'is-on' : ''} style={{ '--i': i }}><sup>{pad(i + 1)}</sup>{g.group}</li>
             ))}

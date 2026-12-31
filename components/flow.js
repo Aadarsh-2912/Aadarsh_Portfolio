@@ -18,7 +18,7 @@ export function useFlow() {
 }
 
 const REVEAL = [
-  '.story__text', '.about__photo', '.about__text .h2', '.about .beat', '.exp__side',
+  '.story__text', '.stack', '.about__photo', '.about__text .h2', '.about .beat', '.exp__side',
   '.exp__jobs .beat', '.tk__names li', '.tk__chips .beat', '.panel--intro', '.contact__intro',
 ].join(',');
 

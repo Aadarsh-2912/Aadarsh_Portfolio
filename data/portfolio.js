@@ -31,9 +31,9 @@ export const experience = [
   {
     company: 'Aeza',
     role: 'Founding Full Stack Engineer',
-    period: 'Jul 2026 \u2013 Present',
+    period: 'Jul 2026 \u2013 December 2026',
     type: 'Full time \u00b7 Remote',
-    current: true,
+    current: false,
     summary:
       'Founding engineer at Aeza, an AI-powered social commerce platform for fashion. Working in a team of four, I contribute across the stack, from data and infrastructure through the AI systems to the shopping experience.',
     points: [
