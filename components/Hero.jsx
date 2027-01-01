@@ -18,7 +18,7 @@ export default function Hero() {
         <div className="wrap hero">
           <div className="hero__head">
             <p className="pill rise" style={{ '--d': '0ms' }}>
-              Founding Full Stack Engineer at Aeza
+              Previously Founding Full Stack Engineer at Aeza
             </p>
             <h1 className="hero__title">
               <span className="hero__line hero__hi">

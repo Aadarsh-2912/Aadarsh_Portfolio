@@ -15,13 +15,13 @@ export const profile = {
   github: 'https://github.com/Aadarsh-2912',
   headline: 'I build fast, scalable web products from database to pixel.',
   intro:
-    'Founding Full Stack Engineer at Aeza, helping build an AI-powered social commerce platform. I work across React, Node.js and AWS, from polished interfaces and APIs to the infrastructure behind them.',
+    'Previously Founding Full Stack Engineer at Aeza, where I helped build an AI-powered social commerce platform. I work across React, Node.js and AWS, from polished interfaces and APIs to the infrastructure behind them.',
   about: [
     "I'm a full stack developer who enjoys the whole path from idea to production: designing clean interfaces, building reliable APIs, and putting them on infrastructure that keeps running.",
     'My toolbox covers HTML, CSS, JavaScript, React.js, Node.js,PostgreSQL, MongoDB, MySQL and AWS. I care about maintainable code, good performance, and shipping on time. Along the way I have built responsive sites, backend systems and automation tools.',
   ],
   stats: [
-    { value: 'Aeza', label: 'Current team' },
+    { value: 'Aeza', label: 'Previous team' },
     { value: '3+', label: 'Projects shipped' },
     { value: 'Full stack', label: 'UI to infra' },
   ],
@@ -31,17 +31,17 @@ export const experience = [
   {
     company: 'Aeza',
     role: 'Founding Full Stack Engineer',
-    period: 'Jul 2026 \u2013 December 2026',
+    period: 'Jul 2026 \u2013 Dec 2026',
     type: 'Full time \u00b7 Remote',
     current: false,
     summary:
-      'Founding engineer at Aeza, an AI-powered social commerce platform for fashion. Working in a team of four, I contribute across the stack, from data and infrastructure through the AI systems to the shopping experience.',
+      'Founding engineer at Aeza, an AI-powered social commerce platform for fashion. Working in a team of four, I contributed across the stack, from data and infrastructure through the AI systems to the shopping experience.',
     points: [
-      'Build, with the team, the AI and backend systems behind conversational styling and recommendations, from model integration to API design.',
-      'Build and maintain backend services, catalog and product-data pipelines, and the databases that power the platform.',
-      'Ship user-facing features in React, working closely with the design and product team across the shopping experience.',
+      'Built, with the team, the AI and backend systems behind conversational styling and recommendations, from model integration to API design.',
+      'Built and maintained backend services, catalog and product-data pipelines, and the databases that power the platform.',
+      'Shipped user-facing features in React, working closely with the design and product team across the shopping experience.',
       'Set up analytics and experiments to measure engagement, retention and conversion.',
-      'Help shape architecture, deployment and monitoring across the platform.',
+      'Helped shape architecture, deployment and monitoring across the platform.',
     ],
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Python', 'FastAPI', 'PostgreSQL', 'Redis', 'AWS', 'AI / LLMs'],
   },
@@ -78,7 +78,7 @@ export const projects = [
     description:
       'An AI-powered social commerce platform for fashion: natural-language search, virtual try-on, creator-led storefronts and curated deals.',
     overview:
-      'Aeza is an AI fashion discovery platform where you can find the piece you have in mind, see it on you, and buy it from creators and brands you trust. I work on it as part of a founding team of four, contributing across the stack, from the data and AI systems behind search and recommendations to the shopping experience itself.',
+      'Aeza is an AI fashion discovery platform where you can find the piece you have in mind, see it on you, and buy it from creators and brands you trust. I worked on it as part of a founding team of four, contributing across the stack, from the data and AI systems behind search and recommendations to the shopping experience itself.',
     highlights: [
       'Natural-language search, such as "linen shirts under ₹3,000", plus an "Ask Aeza for a look" assistant.',
       'Virtual try-on on product cards, so you can see a piece on you before buying.',

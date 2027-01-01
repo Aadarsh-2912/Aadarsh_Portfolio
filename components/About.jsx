@@ -26,7 +26,7 @@ export default function About() {
             </div>
             <span className="about__badge">
               <b>{profile.location}</b>
-              <small>Founding engineer at Aeza</small>
+              <small>Former founding engineer at Aeza</small>
             </span>
           </div>
           <div className="about__text">
